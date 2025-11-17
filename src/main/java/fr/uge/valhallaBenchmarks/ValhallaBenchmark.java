@@ -14,9 +14,8 @@ import java.util.concurrent.TimeUnit;
 @Fork(value = 1, jvmArgsAppend = {"-Xmx512m", "--enable-preview"})
 public class ValhallaBenchmark {
 
-    // This forces the "escape"
     PointClassShort[] classArray_escape;
-    PointValueShort[] valueArray_escape;// We'll test iteration speed, so pre-fill the lists
+    PointValueShort[] valueArray_escape;
     List<PointClassShort> classList_filled;
     List<PointValueShort> valueList_filled;
 
@@ -121,7 +120,6 @@ public class ValhallaBenchmark {
     public void testGeneric_Add_Value(Blackhole bh) {
         List<PointValueShort> list = new ArrayList<>(indexes.length);
         for (int i : indexes) {
-            // If specialization works, this should NOT allocate
             list.add(new PointValueShort((short)i, (short)i));
         }
         bh.consume(list);
